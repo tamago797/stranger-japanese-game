@@ -1,0 +1,168 @@
+:root{--ink:#2e2a26;--paper:#f3ead8;--sage:#8fa58a;--slate:#6d8296;--brown:#a67c5b;--red:#b3402f;--gold:#e3b34c;--night:#16233c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--night)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(ellipse at center,transparent 55%,rgba(80,45,20,.35) 100%);mix-blend-mode:multiply}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:61;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app{height:100dvh;max-width:520px;margin:0 auto;position:relative;overflow:hidden;background:linear-gradient(#22355a,#3c4f6d)}
+button{font:inherit;cursor:pointer;border:none}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.scroll{overflow-y:auto;flex:1;padding:14px}
+h1,h2{margin:.2em 0}
+.btn{background:var(--gold);color:#3a2a12;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 3px 0 #a97e2c}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:rgba(243,234,216,.92);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.small{padding:8px 12px;border-radius:10px;font-size:14px}
+.card{background:var(--paper);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(22,35,60,.92);color:#f3ead8;z-index:5}
+.topbar .title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:#f3ead8;display:grid;place-items:center;flex:0 0 auto}
+.iconbtn svg{width:24px;height:24px}
+.iconbtn.off{opacity:.45;filter:grayscale(1)}
+.word{border-bottom:2px dotted rgba(179,64,47,.55);cursor:pointer}
+/* 玩家選擇 */
+.players{padding:18px 14px;overflow-y:auto}
+.players h1{color:#f6e8c8;text-align:center;font-size:26px;text-shadow:0 2px 8px #000}
+.sub{color:#cfd8e4;text-align:center;margin-bottom:14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{background:var(--paper);border-radius:18px;padding:12px;text-align:center;position:relative}
+.pcard canvas{width:84px;height:96px}
+.pcard .nm{font-weight:800;font-size:18px}
+.pcard .dt{color:#7a6a55;font-size:13px;margin:2px 0 8px}
+.pcard .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.addcard{border:3px dashed rgba(243,234,216,.6);border-radius:18px;color:#f3ead8;background:rgba(255,255,255,.06);min-height:190px;font-size:20px;font-weight:700}
+.charpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.charpick button{background:var(--paper);border-radius:14px;padding:8px}
+.charpick button.sel{outline:4px solid var(--gold)}
+.charpick canvas{width:64px;height:74px}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:2px solid #c9b995;font-size:17px;background:#fffdf6}
+/* 地圖 */
+#mapwrap{position:relative;flex:1;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.skybar{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:4}
+.chip{background:rgba(243,234,216,.92);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
+.chip.sel{background:var(--gold)}
+#joy{position:absolute;left:16px;bottom:86px;width:104px;height:104px;border-radius:50%;background:rgba(243,234,216,.22);border:2px solid rgba(243,234,216,.5);z-index:4;touch-action:none}
+#joyknob{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:rgba(243,234,216,.9)}
+#enterbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:5;display:none;font-size:17px}
+.tabbar{flex:0 0 auto;display:flex;background:#1b2a47;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:4px;z-index:5}
+.tabbar button{flex:1;background:transparent;color:#cfd8e4;border-radius:12px;padding:6px 2px;font-size:12px;font-weight:700}
+.tabbar button svg{width:26px;height:26px;display:block;margin:0 auto 2px}
+.tabbar button.sel{background:#f3ead8;color:#22355a}
+/* 章節 / 燈泡牆 */
+.bulbs{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:10px;background:#2a2118;border-radius:14px}
+.bulb{width:16px;height:16px;border-radius:50%;background:#4a3f30;position:relative}
+.bulb.on{box-shadow:0 0 10px 3px currentColor}
+.route{color:#f6e8c8;margin:16px 2px 8px;font-size:17px}
+.chap{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--paper);border-radius:14px;padding:12px;margin-bottom:8px}
+.chap.locked{opacity:.55}
+.chap .no{width:38px;height:38px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.chap.done .no{background:var(--sage)}
+.chap .t{flex:1}.chap .t b{display:block}.chap .t span{font-size:13px;color:#7a6a55}
+.stars{color:var(--gold);letter-spacing:2px}
+/* 關卡 */
+.quiz{flex:1;display:flex;flex-direction:column;padding:12px;gap:10px;overflow:hidden;background:linear-gradient(#31466b,#57483a)}
+.qcard{background:var(--paper);border-radius:18px;padding:14px;flex:0 1 auto;overflow-y:auto}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:#7a6a55;font-weight:700}
+.qtext{font-size:21px;line-height:1.55;margin:8px 0}
+.qzh{color:#6d5b44;font-size:15px}
+.opts{display:grid;gap:9px;margin-top:6px}
+.opt{background:#fffdf6;border:2px solid #d8c8a6;border-radius:14px;padding:13px;font-size:17px;text-align:left}
+.opt.right{background:#dcebd2;border-color:var(--sage)}
+.opt.wrong{background:#f2d5cd;border-color:var(--red)}
+.opt.elim{opacity:.35;text-decoration:line-through}
+.hintbox{background:#fdf3d7;border-radius:12px;padding:10px;font-size:15px;display:none}
+.feedback{min-height:26px;color:#f6e8c8;font-weight:700;text-align:center}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:#fffdf6;border:2px solid #d8c8a6;border-radius:10px;padding:9px 13px;font-size:17px}
+.tile.used{opacity:.3}
+.slot{min-height:48px;border-bottom:3px dashed #b7a37e;display:flex;flex-wrap:wrap;gap:8px;padding:6px}
+.letters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.letters .cell{width:38px;height:46px;border-radius:9px;background:#2a2118;color:#f6e8c8;display:grid;place-items:center;font-size:22px;font-weight:800}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.match button.sel{outline:3px solid var(--gold)}
+/* 打怪 / 冰淇淋 / 電玩 */
+.monsterbox{background:#5a1f18;border:4px solid var(--red);border-radius:18px;padding:10px;text-align:center;color:#f6e8c8}
+.monsterbox canvas{width:170px;height:150px}
+.hearts{font-size:20px;letter-spacing:3px;color:#ff8f7d}
+.hpbar{height:14px;background:#33150f;border-radius:99px;overflow:hidden}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#e3b34c,#b3402f);transition:width .4s}
+.arcade{background:#1d1830;color:#9fe8c9;border-radius:14px;padding:10px;font-family:ui-monospace,monospace;display:flex;justify-content:space-between;font-weight:800}
+.scoops{display:flex;flex-direction:column-reverse;align-items:center;min-height:120px}
+.scoop{width:74px;height:44px;border-radius:50% 50% 46% 46%;margin-top:-14px;border:2px solid rgba(0,0,0,.15)}
+.cone{width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:64px solid #c98d54}
+.timer{font-weight:800}.timer.over{color:#ff7a66}
+/* 日報 / 筆記 */
+.news{background:#efe6d0;border-radius:6px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.news h2{font-family:Georgia,serif;text-align:center;border-bottom:3px double #2e2a26;padding-bottom:8px}
+.noteitem{width:100%;text-align:left;background:var(--paper);border-radius:12px;padding:13px;margin-bottom:8px;font-weight:700}
+.note pre{white-space:pre-wrap;font:inherit;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(10,14,24,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{width:min(440px,100%);max-height:88dvh;overflow-y:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.center{text-align:center}
+.big{font-size:22px;font-weight:800}
+
+/* 難度等級選擇 */
+.levelbar{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:rgba(22,35,60,.92);scrollbar-width:none}
+.levelbar::-webkit-scrollbar{display:none}
+.scroll .levelbar{background:transparent;padding:0 0 10px}
+.levelchip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:rgba(243,234,216,.92);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;color:var(--ink)}
+.levelchip small{font-weight:600;color:#7a6a55;font-size:11px}
+.levelchip .dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.25);flex:0 0 auto}
+.levelchip.sel{background:var(--gold);outline:2px solid #fff3d0}
+/* 依瀏覽器解析度調整長寬：手機直式為基準，平板／桌機自動放寬放大，橫式壓縮高度 */
+#app{width:100%}
+.qtext{font-size:clamp(19px,5.2vw,24px)}
+.players h1{font-size:clamp(24px,6vw,34px)}
+@media (min-width:700px){
+ #app{max-width:min(94vw,840px)}
+ .pgrid{grid-template-columns:repeat(3,1fr)}
+ .charpick{grid-template-columns:repeat(5,1fr)}
+ .opts{grid-template-columns:1fr 1fr}
+ .scroll{padding:18px}
+ .qcard{padding:20px}
+ .tabbar button{font-size:14px}
+ .monsterbox canvas{width:220px;height:195px}
+ .players{padding:26px 22px}
+}
+@media (min-width:1100px){
+ #app{max-width:min(96vw,1180px)}
+ .pgrid{grid-template-columns:repeat(4,1fr)}
+ .charpick{grid-template-columns:repeat(9,1fr)}
+ .scroll{padding:22px 28px}
+ .quiz{width:min(100%,980px);margin:0 auto}
+ .chap{display:inline-flex;width:calc(50% - 6px);vertical-align:top;margin-right:8px}
+ .chap:nth-of-type(even){margin-right:0}
+ .noteitem{display:inline-block;width:calc(50% - 6px);vertical-align:top;margin-right:8px}
+ .qtext{font-size:26px}
+ .opt{font-size:18px;padding:15px}
+ .levelchip{font-size:15px;padding:9px 16px}
+ #joy{width:120px;height:120px;bottom:100px}
+ #joyknob{left:40px;top:40px}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .topbar{padding:5px 10px}
+ .iconbtn{width:34px;height:34px}
+ .levelbar{padding:4px 8px}
+ .levelchip{padding:4px 10px;font-size:13px}
+ .tabbar{padding:4px 6px}
+ .tabbar button svg{width:20px;height:20px}
+ .quiz{padding:8px;gap:6px;overflow-y:auto}
+ .qcard{padding:10px}
+ .qtext{font-size:18px}
+ .opt{padding:9px}
+ .monsterbox canvas{width:110px;height:98px}
+ .hearts{font-size:16px}
+ #joy{width:84px;height:84px;bottom:64px}
+ #joyknob{left:24px;top:24px;width:34px;height:34px}
+ .players h1{font-size:22px}
+ .pcard canvas{width:60px;height:68px}
+ .addcard{min-height:140px}
+}
+@media (max-width:380px){
+ .pgrid{gap:8px}
+ .levelchip{font-size:13px;padding:6px 10px}
+ .levelchip small{display:none}
+ .chap{padding:10px}
+ .qtext{font-size:19px}
+}
